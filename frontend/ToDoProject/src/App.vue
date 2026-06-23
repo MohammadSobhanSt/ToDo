@@ -1,13 +1,12 @@
 <script setup>
-import { ref } from 'vue'
-  
-const count = ref(0)
-  
-function increment() {
-  count.value++
+import { ref, computed } from 'vue'
+import Task from './Task.vue'
+
+const routes = {
+  '/task': Task
 }
 </script>
 
 <template>
-  <button class="btn btn-primary" @click="increment">Count is: {{ count }}</button>
+
 </template>
