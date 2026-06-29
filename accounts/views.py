@@ -1,5 +1,6 @@
 from django.contrib.auth import authenticate, login, logout
 from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 from . import serializers
 from rest_framework.response import Response
@@ -8,7 +9,13 @@ from rest_framework import status
 
 class UserRegistrationView(generics.CreateAPIView):
     serializer_class = serializers.UserRegistrationSerializer
-
+    
+    def create(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return Response(
+                {"message": "You are already logged in. Cannot register new account while logged in."},
+                status=status.HTTP_403_FORBIDDEN)
+        return super().create(request, *args, **kwargs)
 
 class UserLoginView(APIView):
     serializer_class = serializers.UserLoginSerializer
@@ -27,6 +34,7 @@ class UserLoginView(APIView):
             return Response({"message": "Invalid credentials"}, status=status.HTTP_401_UNAUTHORIZED)        
 
         return Response({"message": "You are already logged in..."}, status=status.HTTP_403_FORBIDDEN)        
+
 
 class UserLogoutView(APIView):
     def get(self, request):
