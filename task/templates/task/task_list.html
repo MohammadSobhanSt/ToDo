@@ -1,0 +1,22 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block title %} Tasks {% endblock %} 
+
+{% block content %} 
+    {% for task in tasks %}
+        <div class="card" style="width: 18rem">
+            <div class="card-body">
+                <div class="d-flex"> 
+                    <h5 class="card-title">{{ task.title }}</h5>
+                    <div class="form-check mx-2">
+                      <input class="form-check-input" type="checkbox" id="checkDefault">
+                    </div>
+                </div>
+                <p class="card-text">
+                    {{ task.description }}
+                </p>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}
